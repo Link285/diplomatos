@@ -1,0 +1,9 @@
+.env*
+node_modules/
+.next/
+coverage/
+*.pem
+*.key
+.DS_Store
+
+dist/
