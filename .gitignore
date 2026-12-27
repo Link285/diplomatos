@@ -5,3 +5,5 @@ coverage/
 *.pem
 *.key
 .DS_Store
+
+dist/

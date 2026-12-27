@@ -2,7 +2,7 @@ import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 
-const assets = new Map([
+export const assets = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
   ["/style.css", ["style.css", "text/css; charset=utf-8"]],
@@ -10,7 +10,7 @@ const assets = new Map([
   ["/manifest.webmanifest", ["manifest.webmanifest", "application/manifest+json"]],
 ]);
 
-export function createApp() {
+export function createApp(assetRoot = new URL("./public/", import.meta.url)) {
   return createServer(async (request, response) => {
     response.setHeader("X-Content-Type-Options", "nosniff");
     response.setHeader("Content-Security-Policy", "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
@@ -24,7 +24,7 @@ export function createApp() {
       return;
     }
     try {
-      const content = await readFile(new URL(`./public/${asset[0]}`, import.meta.url));
+      const content = await readFile(new URL(asset[0], assetRoot));
       response.writeHead(200, {"Content-Type": asset[1], "Content-Length": content.length});
       response.end(request.method === "HEAD" ? undefined : content);
     } catch {
